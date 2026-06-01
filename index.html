@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Coltivazioni</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navigazione principale">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="assets/img/umidita.png" alt="">
+        </span>
+        <div>
+          <strong>AGRI COOP</strong>
+          <small>Control Room</small>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Sezioni demo">
+        <a class="nav-link active" href="index.html" aria-current="page"><span aria-hidden="true"><img src="assets/img/temp.png" alt=""></span> Dashboard</a>
+        <a class="nav-link" href="report.html"><span aria-hidden="true"><img src="assets/img/ph.png" alt=""></span> Report</a>
+      </nav>
+
+      <div class="sidebar-status" aria-label="Stato sistema">
+        <span class="status-dot" aria-hidden="true"></span>
+        <div>
+          <strong>Sistema demo</strong>
+          <small>Monitoraggio locale</small>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-content">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Monitoraggio demo</p>
+          <h1>Dashboard Coltivazioni</h1>
+        </div>
+        <p class="update-status" id="updateStatus">Caricamento dati...</p>
+      </header>
+
+      <main class="dashboard">
+        <div class="field-row">
+          <section class="panel field-switch" aria-label="Selezione campo">
+            <button class="field-button active" type="button" data-field-id="campo_1">Campo 1</button>
+            <button class="field-button" type="button" data-field-id="campo_2">Campo 2</button>
+          </section>
+
+          <section class="field-info" aria-label="Campo attivo">
+            <div class="field-visual" aria-hidden="true">
+              <span></span>
+            </div>
+            <div class="field-main">
+              <span class="field-icon" aria-hidden="true">
+                <img src="assets/img/umidita.png" alt="">
+              </span>
+              <div>
+                <p class="section-label">Campo attivo</p>
+                <h2 id="fieldName">-</h2>
+                <p class="field-crop-line">Coltura: <span id="fieldCrop">-</span></p>
+              </div>
+            </div>
+            <div class="field-meta-grid">
+              <div class="field-meta-card">
+                <p class="section-label">Superficie</p>
+                <p class="field-metric">2,45 ettari</p>
+              </div>
+              <div class="field-meta-card">
+                <p class="section-label">Sistema irriguo</p>
+                <p class="field-metric">A goccia</p>
+              </div>
+              <div class="field-meta-card">
+                <p class="section-label">Telemetria</p>
+                <p class="field-metric">5 sensori</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section class="sensor-section" aria-labelledby="sensorTitle">
+          <div class="section-heading">
+            <h2 id="sensorTitle">Sensori</h2>
+            <p>Valori aggiornati ogni 5 secondi</p>
+          </div>
+          <div class="sensor-grid" id="sensorCards"></div>
+        </section>
+
+        <div class="operations-grid">
+          <section class="panel alert-panel" aria-labelledby="alertTitle">
+            <h2 id="alertTitle">Alert</h2>
+            <div class="alert-list" id="alertList">Nessun alert attivo</div>
+          </section>
+
+          <section class="panel control-panel" aria-labelledby="controlTitle">
+            <h2 id="controlTitle">Comandi manuali</h2>
+            <div class="actuator-grid" id="actuatorControls"></div>
+          </section>
+
+          <section class="panel log-panel" aria-labelledby="logTitle">
+            <div class="panel-header">
+              <h2 id="logTitle">Log eventi</h2>
+              <div class="log-actions">
+                <button class="secondary-button" type="button" id="clearLogButton" disabled>Svuota log</button>
+                <button class="secondary-button" type="button" id="exportLogButton" disabled>Esporta log</button>
+              </div>
+            </div>
+            <ul class="event-log" id="eventLog"></ul>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/data/campi-demo.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report Umidita - Dashboard Coltivazioni</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navigazione principale">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="assets/img/umidita.png" alt="">
+        </span>
+        <div>
+          <strong>AGRI COOP</strong>
+          <small>Control Room</small>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Sezioni demo">
+        <a class="nav-link" href="index.html"><span aria-hidden="true"><img src="assets/img/temp.png" alt=""></span> Dashboard</a>
+        <a class="nav-link active" href="report.html" aria-current="page"><span aria-hidden="true"><img src="assets/img/ph.png" alt=""></span> Report</a>
+      </nav>
+
+      <div class="sidebar-status" aria-label="Stato sistema">
+        <span class="status-dot" aria-hidden="true"></span>
+        <div>
+          <strong>Storico locale</strong>
+          <small>Ultimi 14 giorni</small>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-content">
+      <header class="page-header report-header">
+        <div>
+          <p class="eyebrow">Report operativo</p>
+          <h1>Report Umidita</h1>
+        </div>
+        <p class="update-status" id="reportStatus">Storico locale browser</p>
+      </header>
+
+      <main class="dashboard report-dashboard">
+        <section class="panel report-filters" aria-label="Filtri report">
+          <label>
+            Data
+            <input type="date" id="reportDate">
+          </label>
+
+          <label>
+            Campo
+            <select id="reportField"></select>
+          </label>
+
+          <button class="secondary-button" type="button" id="exportHumidityButton">Esporta CSV</button>
+        </section>
+
+        <section class="report-summary-grid" aria-label="Riepilogo report">
+          <article class="panel report-stat">
+            <p class="section-label">Ore disponibili</p>
+            <strong id="availableHours">0</strong>
+          </article>
+          <article class="panel report-stat">
+            <p class="section-label">Campioni totali</p>
+            <strong id="totalSamples">0</strong>
+          </article>
+          <article class="panel report-stat">
+            <p class="section-label">Umidita aria media</p>
+            <strong id="avgAirHumidity">-</strong>
+          </article>
+          <article class="panel report-stat">
+            <p class="section-label">Umidita suolo media</p>
+            <strong id="avgSoilHumidity">-</strong>
+          </article>
+        </section>
+
+        <section class="panel report-table-panel" aria-labelledby="humidityReportTitle">
+          <div class="panel-header">
+            <h2 id="humidityReportTitle">Umidita oraria</h2>
+            <p class="report-note">Medie calcolate dai valori registrati dalla dashboard aperta nel browser.</p>
+          </div>
+
+          <div class="report-table-wrap">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Ora</th>
+                  <th>Campo</th>
+                  <th>Umidita aria media</th>
+                  <th>Umidita suolo media</th>
+                  <th>Campioni</th>
+                </tr>
+              </thead>
+              <tbody id="humidityReportRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/data/campi-demo.js"></script>
+  <script src="assets/js/report.js"></script>
+</body>
+</html>
