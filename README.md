@@ -132,3 +132,7 @@ https://gianmaria9029.github.io/dashboard-coltivazioni/
 ```
 
 Essendo un sito statico, non richiede build o installazione di dipendenze.
+
+## Autore
+
+Gianmaria Gori · [Portfolio professionale](https://gianmaria.dev/)
